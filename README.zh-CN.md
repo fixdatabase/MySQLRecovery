@@ -18,6 +18,12 @@
 | 误删或误更新 | 确定误操作时间，核对全量备份与后续 binlog 是否覆盖该时段。 |
 | 重建了同名表 | 分别保留各节点镜像，先辨认原表空间和索引 ID，再按表合并各节点结果。 |
 
+## 怎么区分同名新表和原表
+
+重建表后，即使列名和类型完全相同，数据也可能存放在不同的表空间。归集碎片前，先比对表对象标识、表空间标识和页面结构。逐批记录数据来源节点，便于从另一节点补查首节点已被覆盖的记录。
+
+单机故障可先检查 `ibdata1` 和现存 `.ibd` 文件副本。若误还原旧备份覆盖了近期数据，核对全量备份时间及后续 binlog 的连续性。若 Navicat Premium 或 Navicat for MySQL 备份无法正常还原，可单独检查备份中仍可读取的记录。
+
 ## 软件界面
 
 ![MySQL 8.0.32 磁盘镜像扫描。列表显示扇区范围、空间 ID、索引 ID 和碎片大小。](public-MySQLRecovery-01-PageScan.png)
@@ -40,4 +46,4 @@ MariaDB 10.6.8 三节点多主集群误删数据库后，现场重建了同名�
 
 ---
 
-根据北京雨翰数据技术有限公司公众号 MySQLRecovery 产品介绍整理。 · [技术指南](https://github.com/fixdatabase/database-recovery-guide/blob/main/README.zh-CN.md) · [客户案例](https://github.com/fixdatabase/database-recovery-cases/blob/main/README.zh-CN.md)
+[微信公众号原文](https://mp.weixin.qq.com/s?__biz=MzY5NjU1NjM3Ng==&mid=2247483721&idx=1&sn=4938ef9a1f58a3ef21b7241dec95ac56&chksm=f46a4f7ec31dc6684fba3a22c1f5765eef1a7540f8e64334fb202b7ac0bc6b19c9f637d38bfa#rd) · 2026-12-23 · [技术指南](https://github.com/fixdatabase/database-recovery-guide/blob/main/README.zh-CN.md) · [客户案例](https://github.com/fixdatabase/database-recovery-cases/blob/main/README.zh-CN.md)

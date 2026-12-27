@@ -18,6 +18,12 @@ Preserve the originals and work on copies. Identify the tables and time range yo
 | The wrong rows were deleted | Identify the time of the change and check whether the full backup and subsequent binlogs cover it. |
 | A table was recreated | Keep images from each node. Match the original tablespace and index IDs before merging results by table. |
 
+## How to distinguish two tables with the same name
+
+After a table is recreated, its columns can match the original even though the storage has changed. Compare object IDs, tablespace IDs and page structure before grouping fragments. Keep the source node for every set of rows so that a second node can fill gaps left by writes on the first.
+
+For a single server, start with copies of `ibdata1` and any remaining `.ibd` files. If an old backup was restored over newer data, check the full backup time and the subsequent binlog sequence. If a Navicat Premium or Navicat for MySQL backup fails to restore, the team can inspect it for readable records.
+
 ## Inside the tool
 
 ![MySQL 8.0.32 disk image scan. The grid lists sector ranges, space IDs, index IDs and fragment sizes.](public-MySQLRecovery-01-PageScan.png)
@@ -40,4 +46,4 @@ This repository contains product documentation. For software access or a recover
 
 ---
 
-Adapted from the MySQLRecovery product introduction by [FixDatabase](https://github.com/fixdatabase). · [Recovery guides](https://github.com/fixdatabase/database-recovery-guide) · [Case studies](https://github.com/fixdatabase/database-recovery-cases)
+[Original WeChat article in Chinese](https://mp.weixin.qq.com/s?__biz=MzY5NjU1NjM3Ng==&mid=2247483721&idx=1&sn=4938ef9a1f58a3ef21b7241dec95ac56&chksm=f46a4f7ec31dc6684fba3a22c1f5765eef1a7540f8e64334fb202b7ac0bc6b19c9f637d38bfa#rd) · 2026-12-23 · [Recovery guides](https://github.com/fixdatabase/database-recovery-guide) · [Case studies](https://github.com/fixdatabase/database-recovery-cases)
